@@ -1,5 +1,9 @@
 # ProductMesh V2.1
 
+## Description
+
+Local-first product lifecycle integrity workspace linking requirements, interfaces, SBOMs, evidence and policy.
+
 **Connect every stage. Detect every mismatch.**
 
 ProductMesh is a cross-discipline product lifecycle integrity workspace. It connects requirements, software, firmware, hardware-facing interfaces, environments, AI/ML artifacts, repositories, SBOMs, verification evidence and release policy so incompatibilities are detected before they become expensive integration failures.
