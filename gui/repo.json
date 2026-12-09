@@ -1,0 +1,23 @@
+{
+  "name": "ProductMesh",
+  "slug": "productmesh",
+  "repo": "https://github.com/Gladson-K/productmesh",
+  "tagline": "Product lifecycle integrity workspace",
+  "description": "Links requirements, interfaces, SBOMs, evidence and release policy.",
+  "version": "2.1.0",
+  "stack": [
+    "Python",
+    "Docker",
+    "Web"
+  ],
+  "safety": null,
+  "checks": [
+    "docker compose config",
+    "python -m pytest -q"
+  ],
+  "links": {
+    "Repository": "https://github.com/Gladson-K/productmesh",
+    "README": "https://github.com/Gladson-K/productmesh#readme"
+  },
+  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+}
