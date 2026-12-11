@@ -19,5 +19,14 @@
     "Repository": "https://github.com/Gladson-K/productmesh",
     "README": "https://github.com/Gladson-K/productmesh#readme"
   },
-  "footer": "Read-only local console \u00b7 synthetic/demo data only"
+  "footer": "Read-only local console · synthetic/demo data only",
+  "domain": "Engineering Systems",
+  "accent": "#9bc7ff",
+  "use_cases": [
+    "Run release-readiness integrity checks for connected products.",
+    "Trace requirement-to-evidence coverage across hardware/software boundaries.",
+    "Compare contracts and SBOMs before shipping."
+  ],
+  "quick_start": "python -m productmesh.cli serve",
+  "models": []
 }
