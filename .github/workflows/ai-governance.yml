@@ -1,0 +1,41 @@
+name: AI governance guardrails
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reject unsafe artefact loading
+        run: |
+          if grep -RIn --include='*.py' \
+            --exclude-dir=.venv --exclude-dir=node_modules --exclude-dir=third_party \
+            --exclude-dir=engine --exclude-dir=repos \
+            -E 'weights_only[[:space:]]*=[[:space:]]*False' .; then
+            echo "::error::weights_only=False is not allowed; use weights_only=True with verified artefacts"
+            exit 1
+          fi
+
+      - name: Reject tracked secrets and restricted data
+        run: |
+          if git ls-files | grep -Ei '(^|/)\.env$|(^|/)id_glad|\.(pem|key)$|(^|/)Data Sets/|(^|/)Zipped Data Sets/|\.(wav|hea|dat)$'; then
+            echo "::error::a secret or restricted data path is tracked by git"
+            exit 1
+          fi
+
+      - name: Report legacy pickle usage
+        run: |
+          hits=$(grep -RIl --include='*.py' \
+            --exclude-dir=.venv --exclude-dir=node_modules --exclude-dir=third_party \
+            --exclude-dir=engine --exclude-dir=repos \
+            -E '(pickle|joblib)\.load\(|allow_pickle[[:space:]]*=[[:space:]]*True' . || true)
+          if [ -n "$hits" ]; then
+            echo "Legacy pickle usage found (review required, not an automatic failure):"
+            printf '%s\n' "$hits"
+          fi
